@@ -6,7 +6,6 @@ import authRoute from "./routes/authRoute.js";
 import userRoute from "./routes/userRoute.js";
 
 let app = express();
-let port = process.env.PORT || 8000;
 let connectionPromise;
 
 if (process.env.FRONTEND_ORIGIN) {
@@ -47,12 +46,14 @@ app.get("/api/health", async (req, res) => {
     await connectDb();
     res.status(200).json({
       success: true,
+      service: "snowstep-api",
       database: "connected",
     });
   } catch (error) {
     console.error(`Health check database connection failed: ${error.message}`);
     res.status(503).json({
       success: false,
+      service: "snowstep-api",
       database: "disconnected",
     });
   }
@@ -77,9 +78,26 @@ app.use("/api/shoes", shoeRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/users", userRoute);
 
-if (process.env.NODE_ENV !== "production") {
-  app.listen(port, () => console.log(`Server running on port ${port}`));
-}
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API route not found.",
+  });
+});
+
+app.use((error, req, res, next) => {
+  console.error("Unhandled API error:", error);
+  let status =
+    Number.isInteger(error.status) && error.status >= 400 && error.status <= 599
+      ? error.status
+      : 500;
+
+  res.status(status).json({
+    success: false,
+    message:
+      status === 400 ? "The request body is invalid." : "An unexpected server error occurred.",
+  });
+});
 
 export default app;
 //
