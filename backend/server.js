@@ -1,8 +1,11 @@
+
+import dotenv from "dotenv";
+dotenv.config();
+
 import app from "./index.js";
 
-let port = Number(process.env.PORT) || 8000;
-let server = app.listen(port, () => {
-  console.log(`Snowstep API listening on port ${port}`);
-});
+const PORT = process.env.PORT || 8000;
 
-export default server;
+app.listen(PORT, () => {
+  console.log(`Snowstep server running on port ${PORT}`);
+});
