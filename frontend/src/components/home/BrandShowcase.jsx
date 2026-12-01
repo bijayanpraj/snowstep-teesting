@@ -1,9 +1,8 @@
 import React from "react";
 
 const BrandShowcase = ({ brands = [] }) => {
-  if (!brands.length) {
-    return null;
-  }
+  let popularBrands = ["Nike", "Adidas", "Puma", "Reebok", "New Balance", "Converse"];
+  let visibleBrands = brands.length ? brands : popularBrands;
 
   return (
     <section className="homeSection brandSection">
@@ -11,7 +10,7 @@ const BrandShowcase = ({ brands = [] }) => {
         <h2>Popular Brands</h2>
       </div>
       <div className="brandShowcase">
-        {brands.map((brand) => (
+        {visibleBrands.map((brand) => (
           <div className="brandTile" key={brand}>{brand}</div>
         ))}
       </div>

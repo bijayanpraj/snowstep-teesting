@@ -31,5 +31,6 @@ jobs:
         run: |
           npm ci --prefix backend
           node --check backend/index.js
-          node --check backend/server.js
+          node --check 'backend/api/[...path].js'
+          node --check backend/routes/newsletterRoute.js
           node --check backend/seed.js

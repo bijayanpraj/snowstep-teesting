@@ -12,10 +12,9 @@ let categoryIcons = {
 
 const CategoryGrid = ({ categories = [] }) => {
   let navigate = useNavigate();
-
-  if (!categories.length) {
-    return null;
-  }
+  let visibleCategories = categories.length
+    ? categories
+    : ["Running", "Basketball", "Casual", "Sports", "Training", "Formal"];
 
   return (
     <section className="homeSection">
@@ -24,7 +23,7 @@ const CategoryGrid = ({ categories = [] }) => {
         <a href="/shoe">Explore all</a>
       </div>
       <div className="categoryGrid">
-        {categories.map((category) => (
+        {visibleCategories.map((category) => (
           <button
             type="button"
             className="categoryTile"

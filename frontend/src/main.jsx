@@ -8,11 +8,7 @@ import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <ToastContainer
-      position="top-center"
-      className="appToastContainer"
-      style={{ zIndex: 20000 }}
-    />
+    <ToastContainer />
     <App />
   </BrowserRouter>
 );

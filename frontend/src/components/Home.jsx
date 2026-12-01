@@ -4,9 +4,10 @@ import { apiUrl } from "../api";
 import ProductCarousel from "./home/ProductCarousel";
 import CategoryGrid from "./home/CategoryGrid";
 import BrandShowcase from "./home/BrandShowcase";
+import { fallbackShoes } from "../shoe/fallback";
 
 const Home = () => {
-  let [products, setProducts] = useState([]);
+  let [products, setProducts] = useState(fallbackShoes);
   let [categories, setCategories] = useState([]);
   let [brands, setBrands] = useState([]);
   let [loading, setLoading] = useState(true);
@@ -25,11 +26,11 @@ const Home = () => {
           if (!Array.isArray(response.data.result)) {
             throw new Error("The shoe service returned an invalid response.");
           }
-          return response.data.result;
+          return response.data.result.length ? response.data.result : fallbackShoes;
         })
         .catch(() => {
           failedRequests.push("products");
-          return [];
+          return fallbackShoes;
         });
 
       let categoryRequest = axios({
@@ -44,7 +45,7 @@ const Home = () => {
         })
         .catch(() => {
           failedRequests.push("categories");
-          return [];
+          return [...new Set(fallbackShoes.map((shoe) => shoe.category))];
         });
 
       let brandRequest = axios({
@@ -59,7 +60,7 @@ const Home = () => {
         })
         .catch(() => {
           failedRequests.push("brands");
-          return [];
+          return [...new Set(fallbackShoes.map((shoe) => shoe.brand))];
         });
 
       let [loadedProducts, loadedCategories, loadedBrands] = await Promise.all([
@@ -74,7 +75,7 @@ const Home = () => {
         setBrands(loadedBrands);
         setErrorMessage(
           failedRequests.length
-            ? "Some store details could not be loaded. Check the backend connection and try again."
+            ? "Some live store details are unavailable. Showing our sample collection instead."
             : ""
         );
         setLoading(false);
